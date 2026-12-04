@@ -1,11 +1,6 @@
 # PROMPTS
 
-Log every prompt exactly as typed. Mode = inline / Ask / Plan / Agent.
-
-| # | Step | Prompt (as typed) | Mode | Model | Outcome (accepted / edited / rejected) + one line |
-|---|---|---|---|---|---|
-| 1 | make_data | | | | |
-| 2 | step 1: zones + base_fee | | | | |
-| 3 | step 2: shipping_fee | | | | |
-| 4 | step 3: CLI main() | | | | |
-| 5 | | | | | |
+|Prompt	| Mode	| Model	| Outcome|
+|1	Read SPEC.md and plan shipping.py in 3 small steps. Don't write code yet.|	Ask	| Copilot Fusion | rejected: "Sorry, something went wrong" (license/session error)|
+|2	hi	|Ask	|Auto|	rejected: same error; fixed by signing out and in|
+|3	Read #SPEC.md and plan shipping.py in 3 small steps. Don't write code yet.|	Ask	|Auto	|accepted: 3-step plan, no code|
