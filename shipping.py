@@ -1,6 +1,7 @@
 import csv
+import re
 import sys
-from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_HALF_UP
+from decimal import Decimal, ROUND_CEILING, ROUND_HALF_UP
 from pathlib import Path
 
 
@@ -37,6 +38,7 @@ GOVERNORATE_ZONES = {
 }
 
 CENT = Decimal("0.01")
+NUMBER_PATTERN = re.compile(r"-?\d+(\.\d+)?", re.ASCII)
 REQUIRED_COLUMNS = [
     "order_id",
     "customer",
@@ -47,14 +49,11 @@ REQUIRED_COLUMNS = [
 ]
 
 
-def _decimal_value(value, code):
-    try:
-        number = Decimal(str(value).strip())
-    except (InvalidOperation, TypeError, ValueError):
+def _decimal_value(value):
+    text = str(value).strip()
+    if not NUMBER_PATTERN.fullmatch(text):
         raise ShippingError("INVALID_NUMBER")
-    if not number.is_finite():
-        raise ShippingError("INVALID_NUMBER")
-    return number
+    return Decimal(text)
 
 
 def base_fee(governorate: str) -> Decimal:
@@ -67,11 +66,11 @@ def base_fee(governorate: str) -> Decimal:
 
 def shipping_fee(governorate: str, weight_kg, order_total) -> Decimal:
     base = base_fee(governorate)
-    weight = _decimal_value(weight_kg, "INVALID_NUMBER")
+    weight = _decimal_value(weight_kg)
     if weight <= 0:
         raise ShippingError("INVALID_WEIGHT")
 
-    total = _decimal_value(order_total, "INVALID_NUMBER")
+    total = _decimal_value(order_total)
     if total < 0:
         raise ShippingError("INVALID_TOTAL")
 

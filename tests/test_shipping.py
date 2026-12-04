@@ -102,3 +102,8 @@ def test_generated_data_has_every_tricky_row():
         ("Cairo", "0", "300.00"),
     ]:
         assert expected in pairs, expected
+@pytest.mark.parametrize("weight", ["1_0", "1e1", "٣", "NaN", "1,5"])
+def test_rejects_non_plain_numbers(weight):
+    with pytest.raises(ShippingError) as exc:
+        shipping_fee("Cairo", weight, "300")
+    assert exc.value.code == "INVALID_NUMBER"
