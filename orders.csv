@@ -1,0 +1,31 @@
+order_id,customer,governorate,weight_kg,order_total,note
+ORD-001,منى عبد الله,Beheira,1.58,328.04,
+ORD-002,يوسف حسن,Red Sea,3.01,450.00,3.01 kg adds 20
+ORD-003,Tarek Nabil,Cairo,2.0,300.00,weight exactly 2.0
+ORD-004,يوسف حسن,Assiut,2.33,1506.02,
+ORD-005,Tarek Nabil,Cairo,0,300.00,weight 0
+ORD-006,Omar Khaled,Giza,2.01,300.00,weight 2.01
+ORD-007,Mariam Adel,Qena,8.10,1541.02,
+ORD-008,منى عبد الله,Sohag,2.86,1618.36,
+ORD-009,Omar Khaled,Giza,6.38,1950.83,
+ORD-010,Omar Khaled,Luxor,1.24,999.42,
+ORD-011,Mariam Adel,Qena,1.80,939.76,
+ORD-012,Laila Samir,Sohag,1.02,789.49,
+ORD-013,Hassan Fathy,Alexandria,2.31,1302.96,
+ORD-014,كريم مصطفى,  gIZa ,1.50,200.00,giza with odd spacing and case
+ORD-015,Hassan Fathy,Alexandria,5.90,494.16,
+ORD-016,أحمد محمود,Beheira,1.80,998.28,
+ORD-017,Tarek Nabil,Mansoura,1.00,300.00,unknown governorate
+ORD-018,Dina Wael,Cairo,7.28,466.38,
+ORD-019,منى عبد الله,Beheira,6.60,2119.70,
+ORD-020,Tarek Nabil,Assiut,3.43,456.26,
+ORD-021,Hassan Fathy,Qena,5.61,1785.06,
+ORD-022,كريم مصطفى,Monufia,6.76,1734.19,
+ORD-023,Tarek Nabil,Giza,2.41,157.68,
+ORD-024,نور الهدى,Alexandria,8.17,2176.89,
+ORD-025,منى عبد الله,Giza,7.01,1377.67,
+ORD-026,كريم مصطفى,Aswan,5.00,1499.99,just below free shipping
+ORD-027,Omar Khaled,Alexandria,1.00,1500.00,total exactly 1500.00
+ORD-028,يوسف حسن,Qalyubia,0.53,745.57,
+ORD-029,Laila Samir,Cairo,5.46,1812.77,
+ORD-030,أحمد محمود,Alexandria,5.73,156.91,

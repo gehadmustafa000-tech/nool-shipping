@@ -1,0 +1,6 @@
+- Python 3.11+, standard library only (pytest is allowed for tests only).
+- Run the module with `python shipping.py orders.csv`; run tests with `python -m pytest -q`.
+- Money is always `decimal.Decimal` (never float); round with `quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)`.
+- Read and write files with `encoding="utf-8"` (read CSV with `utf-8-sig` to handle a BOM).
+- Never drop a bad row silently: report it with its order_id and return a non-zero exit code.
+- Ask before changing SPEC.md or anything in tests/.
