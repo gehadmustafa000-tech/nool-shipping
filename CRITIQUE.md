@@ -53,5 +53,4 @@ Minor issues I also noticed: the parameter `code` of `_decimal_value` was never 
 SPEC.md: not changed. Tests: I added `test_rejects_non_plain_numbers`; no existing test was changed. Decision: Arabic-Indic digits are rejected too, to keep input strict. The one earlier failure (`test_generated_data_has_every_tricky_row`) was a Windows PermissionError because orders.csv was locked by another program; it is not a Copilot error.
 
 ## 4. Reflection
-(اكتبها بكلامك إنت، دي مسودة تعدّلها:)
 I would trust Copilot's Agent mode when it has SPEC.md and the tests to read, since it got the rules and boundaries right. I would not trust inline suggestions for business rules: they only see the open file and invented the fee table. Clean-looking code with a docstring can still be wrong, so I run the tests first. The line I would add to the rules file: "Validate input strings with an explicit pattern; never rely on Decimal(str(x)) to reject bad input."
